@@ -1,6 +1,6 @@
 ---
 name: rinri-kaikin
-description: Thống kê 皆勤 (dự đủ mọi buổi) và もう少し賞 (vắng đúng 1 buổi) của モーニングセミナー 倫理法人会 trong một tháng chỉ định, từ file CSV 参加履歴情報 tải về từ hệ thống. Chỉ xét người có 区分 chứa 自単会. Dùng skill này khi user đưa file CSV 参加履歴情報 / lịch sử tham gia モーニングセミナー và muốn biết ai 皆勤, ai もう少し賞, ai đi đủ, thống kê chuyên cần theo tháng, hoặc gõ /rinri-kaikin.
+description: Thống kê 皆勤 (dự đủ mọi buổi) và もう少し賞 (vắng đúng 1 buổi) của モーニングセミナー 倫理法人会 trong một tháng chỉ định, từ file CSV 参加履歴情報 tải về từ hệ thống. Xét hội viên có 区分 chứa 自単会 hoặc 他単会 (không xét 非会員). Dùng skill này khi user đưa file CSV 参加履歴情報 / lịch sử tham gia モーニングセミナー và muốn biết ai 皆勤, ai もう少し賞, ai đi đủ, thống kê chuyên cần theo tháng, hoặc gõ /rinri-kaikin.
 ---
 
 # /rinri-kaikin — thống kê 皆勤 / もう少し賞 モーニングセミナー
@@ -31,8 +31,9 @@ Trả cho user **nguyên văn 2 dòng đó**, không thêm bảng hay giải th�
 ## Quy tắc nghiệp vụ (đã cài trong script, đừng làm khác)
 
 - **Buổi** = các ngày distinct trong cột `開催日` (fallback `開始日`) thuộc tháng chỉ định,
-  tính trên toàn bộ dòng kể cả 他単会/非会員 — để không bỏ sót buổi mà không ai 自単会 dự.
-- **Đối tượng**: chỉ dòng có `区分` chứa `自単会` (vd `会員（自単会）`).
+  tính trên toàn bộ dòng kể cả 非会員 — để không bỏ sót buổi mà không hội viên nào dự.
+- **Đối tượng**: hội viên — dòng có `区分` chứa `自単会` hoặc `他単会`
+  (vd `会員（自単会）`, `会員（他単会）`). Không xét `非会員` / `未会員`.
 - **Nhận diện người theo 姓+名** sau khi bỏ mọi khoảng trắng half/full-width.
   **Không** dùng `法人会員番号`: số này là mức 法人, nhiều người cùng công ty dùng chung
   (vd 須賀/野口, 清水俊佑/清水良朗 tại ミヌリン) và đôi khi để trống.

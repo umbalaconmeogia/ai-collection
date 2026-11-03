@@ -9,7 +9,7 @@ Usage:
 Quy tắc:
 - Buổi (session) = các giá trị distinct của cột ngày (開催日 / 開始日) trong tháng chỉ định,
   tính trên TOÀN BỘ dòng (kể cả 他単会, 非会員) để không bỏ sót buổi.
-- Chỉ xét người có 区分 chứa "自単会".
+- Chỉ xét hội viên: người có 区分 chứa "自単会" hoặc "他単会" (không xét 非会員/未会員).
 - Nhận diện người theo 姓+名 (đã chuẩn hoá khoảng trắng), KHÔNG dùng 法人会員番号
   vì số đó là mức 法人, nhiều người cùng công ty dùng chung.
 - Mỗi người mỗi ngày chỉ đếm 1 lần (dedupe).
@@ -22,7 +22,7 @@ from collections import defaultdict
 
 DATE_COLS = ("開催日", "開始日")
 KUBUN_COL = "区分"
-OWN_MARK = "自単会"
+MEMBER_MARKS = ("自単会", "他単会")
 
 
 def norm(s: str) -> str:
@@ -75,10 +75,10 @@ def main():
     if not sessions:
         sys.exit(f"Không có buổi nào trong tháng {month}")
 
-    own = [r for r in month_rows if OWN_MARK in (r.get(KUBUN_COL) or "")]
+    members = [r for r in month_rows if any(m in (r.get(KUBUN_COL) or "") for m in MEMBER_MARKS)]
     attended = defaultdict(set)   # key -> set(dates)
     info = {}                     # key -> (姓, 名, 会社名)
-    for r in own:
+    for r in members:
         key = (norm(r.get("姓")), norm(r.get("名")))
         attended[key].add(r[date_col].strip())
         info.setdefault(key, (display(r.get("姓")), display(r.get("名")), display(r.get("会社名"))))

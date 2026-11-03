@@ -1,6 +1,6 @@
 # rinri-kaikin — thống kê 皆勤賞 / もう少し賞 モーニングセミナー
 
-Thống kê hàng tháng những người 自単会 được 皆勤賞 (dự đủ mọi buổi) và もう少し賞 (vắng đúng 1 buổi)
+Thống kê hàng tháng những hội viên (自単会 và 他単会) được 皆勤賞 (dự đủ mọi buổi) và もう少し賞 (vắng đúng 1 buổi)
 của モーニングセミナー 倫理法人会.
 
 ## Quy trình
@@ -27,8 +27,8 @@ của モーニングセミナー 倫理法人会.
 
 ## Quy tắc tính
 
-- Buổi = các ngày distinct trong cột `開催日` thuộc tháng chỉ định, tính trên mọi dòng (kể cả 他単会, 非会員).
-- Chỉ xét dòng có `区分` chứa `自単会`.
+- Buổi = các ngày distinct trong cột `開催日` thuộc tháng chỉ định, tính trên mọi dòng (kể cả 非会員).
+- Xét dòng có `区分` chứa `自単会` hoặc `他単会`; không xét `非会員`.
 - Nhận diện người theo 姓 + 名 (bỏ khoảng trắng), không dùng `法人会員番号` vì số này dùng chung cho cả công ty.
 - Mỗi người mỗi ngày đếm 1 lần.
 
