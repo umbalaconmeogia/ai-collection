@@ -1,6 +1,7 @@
 ---
 name: trans-md
 description: Translate Markdown documents (README, docs, .md files) into multiple languages, creating language-suffixed variants (e.g. README.ja.md) with a language switcher nav bar, including mapping back to a base file (reverse translation). Use whenever the user runs /trans-md, or asks to translate a README or .md file, create multilingual/localized versions of Markdown docs, add a language switcher, or "dịch file .md / README sang tiếng Anh, tiếng Nhật...".
+argument-hint: "<source-lang> <target-lang|base>... [path.md]"
 ---
 # `trans-md` Skill
 

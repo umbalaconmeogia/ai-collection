@@ -1,6 +1,7 @@
 ---
 name: pdftk
 description: Xử lý file PDF bằng lệnh pdftk có sẵn trong máy — quay trang, trích/ghép trang thành file mới, ghép nhiều file, chèn file vào file, trộn trang lẻ/chẵn từ 2 bản scan, tách từng trang. Dùng skill này BẤT CỨ KHI NÀO user muốn thao tác trên trang của file PDF ("quay trang cuối 90 độ", "ghép trang 1, 2, 6 thành ForViet.pdf", "lấy trang 1-3, 5-7, 9-cuối", "nối 3 file pdf", "chèn file B sau trang 3 của file A", "trộn bản scan mặt trước / mặt sau"), hoặc gõ /pdftk.
+argument-hint: "<file.pdf> <thao tác, vd: quay trang cuối 90 độ>"
 ---
 
 # /pdftk — xử lý trang PDF bằng pdftk

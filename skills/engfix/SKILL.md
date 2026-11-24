@@ -1,6 +1,7 @@
 ---
 name: engfix
 description: Thực hiện yêu cầu của user như bình thường, rồi cuối câu trả lời bổ sung một mục ngắn sửa lỗi tiếng Anh trong chính câu yêu cầu đó — sửa tối thiểu, chỉ chạm vào lỗi thật (ngữ pháp, chia động từ, giới từ, mạo từ, dùng từ sai nghĩa), không viết lại cho hoa mỹ. Dùng skill này BẤT CỨ KHI NÀO chuỗi "/engfix" xuất hiện trong tin nhắn của user — ở ĐẦU tin nhắn (dạng slash command "/engfix <yêu cầu>") hoặc ở CUỐI tin nhắn sau phần yêu cầu ("<yêu cầu> /engfix"), hoặc ở giữa. User là người Việt đang tự bổ túc tiếng Anh cơ bản, nên mục sửa lỗi này là phần bắt buộc của câu trả lời, không phải tùy chọn — kể cả khi yêu cầu chính rất dài, phức tạp, hay khi câu tiếng Anh trông đã ổn.
+argument-hint: "<yêu cầu>"
 ---
 
 # /engfix — làm việc, rồi bổ túc tiếng Anh

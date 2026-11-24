@@ -1,6 +1,7 @@
 ---
 name: rinri-kaikin
 description: Thống kê 皆勤 (dự đủ mọi buổi) và もう少し賞 (vắng đúng 1 buổi) của モーニングセミナー 倫理法人会 trong một tháng chỉ định, từ file CSV 参加履歴情報 tải về từ hệ thống. Xét hội viên có 区分 chứa 自単会 hoặc 他単会 (không xét 非会員). Dùng skill này khi user đưa file CSV 参加履歴情報 / lịch sử tham gia モーニングセミナー và muốn biết ai 皆勤, ai もう少し賞, ai đi đủ, thống kê chuyên cần theo tháng, hoặc gõ /rinri-kaikin.
+argument-hint: "<csv_path> [YYYYMM]"
 ---
 
 # /rinri-kaikin — thống kê 皆勤 / もう少し賞 モーニングセミナー
