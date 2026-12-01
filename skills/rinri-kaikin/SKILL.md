@@ -20,14 +20,17 @@ hoặc từ dữ liệu; nếu file chứa nhiều tháng và không rõ, hỏi 
 python ~/.claude/skills/rinri-kaikin/scripts/kaikin.py "<csv_path>" <month>
 ```
 
-Script in ra đúng 2 dòng, tên người = 姓 + " " + 名, các tên cách nhau bởi " , ":
+Script in ra đúng 4 dòng: 2 dòng mở đầu (năm tháng; tổng số người = 皆勤賞 + もう少し賞),
+rồi 2 dòng danh sách, tên người = 姓 + " " + 名, các tên cách nhau bởi " , ":
 
 ```
+YYYY年M月の皆勤賞、もう少しで賞です。
+合計z名です。
 皆勤賞（x人）：姓 名 , 姓 名
 もう少し賞（y人）：姓 名 , 姓 名
 ```
 
-Trả cho user **nguyên văn 2 dòng đó**, không thêm bảng hay giải thích, trừ khi user hỏi thêm.
+Trả cho user **nguyên văn 4 dòng đó**, không thêm bảng hay giải thích, trừ khi user hỏi thêm.
 
 ## Quy tắc nghiệp vụ (đã cài trong script, đừng làm khác)
 

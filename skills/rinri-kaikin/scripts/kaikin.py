@@ -93,6 +93,9 @@ def main():
     def names(keys):
         return " , ".join(f"{info[k][0]} {info[k][1]}" for k in sorted(keys, key=sort_key))
 
+    y, mo = month.split("-")
+    print(f"{y}年{int(mo)}月の皆勤賞、もう少しで賞です。")
+    print(f"合計{len(kaikin) + len(mousukoshi)}名です。")
     print(f"皆勤賞（{len(kaikin)}人）：{names(kaikin)}")
     print(f"もう少し賞（{len(mousukoshi)}人）：{names(mousukoshi)}")
 
